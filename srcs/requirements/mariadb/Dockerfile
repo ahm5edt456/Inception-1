@@ -1,7 +1,7 @@
 FROM alpine:3.23
 
-RUN apk update && \
-    apk add --on-cache mariadb mariadb-client
+RUN apk add --no-cache mariadb mariadb-client && \
+    rm -f /etc/my.cnf.d/mariadb-server.cnf
 
 COPY conf/50-server.cnf /etc/my.cnf.d/
 
@@ -11,4 +11,4 @@ RUN chmod +x /usr/local/bin/mariadb-init.sh
 
 EXPOSE 3306
 
-ENTRYPOINT["/usr/local/bin/mariadb-init.sh"]
+ENTRYPOINT ["/usr/local/bin/mariadb-init.sh"]
